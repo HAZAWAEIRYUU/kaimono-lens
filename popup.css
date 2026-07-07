@@ -1,0 +1,125 @@
+/* popup.css — 幅360px・ライト/ダーク自動対応 */
+:root {
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #6b7280;
+  --card: #f7f7f8;
+  --border: #e5e7eb;
+  --accent: #c2410c;      /* テラコッタ系アクセント */
+  --accent-fg: #ffffff;
+  --danger: #b91c1c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1b1e;
+    --fg: #ececf1;
+    --muted: #9aa0aa;
+    --card: #26262b;
+    --border: #3a3a42;
+    --accent: #f97316;
+    --accent-fg: #1b1b1e;
+    --danger: #f87171;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  width: 360px;
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 14px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.app-header h1 { font-size: 15px; margin: 0; flex: 1; }
+.logo { font-size: 18px; }
+.icon-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 16px; padding: 4px; border-radius: 6px; color: var(--fg);
+}
+.icon-btn:hover { background: var(--card); }
+
+#main { padding: 12px; }
+
+/* Pro バー */
+.pro-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  flex-wrap: wrap; padding: 8px 10px; margin-bottom: 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--card);
+  font-size: 12px; font-weight: 600;
+}
+.pro-bar.ok { color: #16a34a; border-color: #16a34a55; }
+.pro-bar .upg-note { width: 100%; font-weight: 400; margin: 4px 0 0; }
+.btn.small { padding: 5px 10px; font-size: 12px; width: auto; }
+
+/* Pro タグ / ロック */
+.pro-tag {
+  font-size: 9px; font-weight: 700; letter-spacing: .5px; vertical-align: middle;
+  padding: 1px 5px; border-radius: 4px; background: var(--accent); color: var(--accent-fg);
+}
+.lock { padding: 10px; border: 1px dashed var(--border); border-radius: 8px; text-align: center; }
+.lock p { margin: 0 0 8px; }
+
+.status {
+  padding: 12px; border-radius: 8px; background: var(--card);
+  color: var(--muted); text-align: center; line-height: 1.5;
+}
+.status.error { color: var(--danger); }
+
+.card { display: block; }
+.product-head { display: flex; gap: 10px; align-items: flex-start; }
+#product-image {
+  width: 56px; height: 56px; object-fit: contain;
+  border-radius: 6px; background: var(--card); flex: 0 0 auto;
+}
+#product-image[src=""] { display: none; }
+.product-meta { flex: 1; min-width: 0; }
+.product-title {
+  margin: 0 0 4px; font-weight: 600; line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.product-price { margin: 0; font-size: 18px; font-weight: 700; color: var(--accent); }
+
+.block { margin-top: 16px; }
+.block h2 { font-size: 12px; text-transform: none; margin: 0 0 6px; color: var(--muted); }
+
+.sparkline { color: var(--accent); }
+.muted { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+
+.link-group { margin: 8px 0 4px; font-size: 11px; font-weight: 600; color: var(--muted); }
+.link-group:first-child { margin-top: 0; }
+.links-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.links-grid a {
+  display: block; padding: 7px 8px; border: 1px solid var(--border);
+  border-radius: 8px; text-decoration: none; color: var(--fg); background: var(--card);
+  font-size: 12px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.links-grid a:hover { border-color: var(--accent); }
+
+.alert-row { display: flex; gap: 6px; }
+.alert-row input {
+  flex: 1; padding: 8px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--bg); color: var(--fg);
+}
+
+.btn {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--card); color: var(--fg); cursor: pointer; font-size: 13px;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); width: 100%; }
+.btn.primary:disabled { opacity: 0.6; cursor: default; }
+.btn.ghost { background: none; }
+
+/* レビュー分析（総合評価） */
+.rating-line { margin: 0; font-size: 16px; font-weight: 700; }
+.stars { color: var(--accent); letter-spacing: 1px; }

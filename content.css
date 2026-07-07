@@ -1,0 +1,9 @@
+/* content.css — 現状ページ内バッジは使用しない（将来の拡張用の予約）。
+   ページ側スタイルへ干渉しないよう、専用プレフィックスのみ定義する。 */
+.kaimono-lens-badge {
+  position: fixed;
+  z-index: 2147483647;
+  bottom: 16px;
+  right: 16px;
+  font-family: system-ui, sans-serif;
+}

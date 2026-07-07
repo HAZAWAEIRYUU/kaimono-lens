@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>買い物レンズ</title>
+</head>
+<body>
+  <header class="app-header">
+    <span class="logo">🔍</span>
+    <h1>買い物レンズ</h1>
+  </header>
+
+  <main id="main">
+    <div id="pro-bar" class="pro-bar" hidden></div>
+    <div id="status" class="status" hidden></div>
+
+    <section id="product" class="card" hidden>
+      <div class="product-head">
+        <img id="product-image" alt="" />
+        <div class="product-meta">
+          <p id="product-title" class="product-title"></p>
+          <p id="product-price" class="product-price"></p>
+        </div>
+      </div>
+
+      <!-- 価格推移 -->
+      <section class="block">
+        <h2>価格推移（この端末で記録）</h2>
+        <div id="sparkline" class="sparkline"></div>
+        <p id="price-range" class="muted"></p>
+      </section>
+
+      <!-- 他店で探す -->
+      <section class="block">
+        <h2>他店で探す</h2>
+        <div id="compare-links" class="links"></div>
+      </section>
+
+      <!-- 価格アラート（Pro） -->
+      <section class="block">
+        <h2>価格アラート <span class="pro-tag">PRO</span></h2>
+        <div id="alert-controls">
+          <div class="alert-row">
+            <input id="alert-input" type="number" inputmode="numeric" placeholder="目標価格（円）" />
+            <button id="alert-set" class="btn">設定</button>
+            <button id="alert-clear" class="btn ghost" hidden>解除</button>
+          </div>
+          <p id="alert-state" class="muted"></p>
+        </div>
+        <div id="alert-lock" class="lock" hidden>
+          <p class="muted">🔒 目標価格に下がったら通知する機能は Pro 限定です。</p>
+          <button id="alert-upgrade" class="btn primary">Proにアップグレード</button>
+        </div>
+      </section>
+
+      <!-- レビュー分析（完全ローカル） -->
+      <section class="block">
+        <h2>レビュー分析</h2>
+        <div id="analysis"></div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
